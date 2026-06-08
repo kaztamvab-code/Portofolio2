@@ -1,0 +1,663 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhamad Rifki | Portfolio Personal Premium</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                        darkBg: '#0f172a',
+                        darkCard: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome untuk ikon tambahan jika diperlukan -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+        
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 25s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+    </style>
+    <!-- Alpine.js untuk keaktifan state (navbar, dark mode, filter, dll) -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body x-data="{ darkMode: true, activeTab: 'semua', successToast: false }" :class="darkMode ? 'dark text-slate-100 bg-darkBg' : 'text-slate-800 bg-slate-50'" class="transition-colors duration-300">
+
+    <!-- Preloader Sederhana -->
+    <div id="preloader" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950 transition-opacity duration-700">
+        <div class="text-center">
+            <div class="inline-block w-16 h-16 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+            <p class="text-sky-400 font-semibold tracking-widest text-sm uppercase animate-pulse">Muhamad Rifki</p>
+        </div>
+    </div>
+
+    <!-- Background Gradients (Dekoratif) -->
+    <div class="absolute top-0 left-0 right-0 h-[800px] bg-gradient-to-b from-sky-500/10 via-transparent to-transparent pointer-events-none z-0"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/70 dark:bg-darkBg/70 border-b border-slate-200/50 dark:border-slate-800/50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo / Brand -->
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-500 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                    MR
+                </span>
+                <span class="font-bold text-lg tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 group-hover:text-sky-500 transition-colors">
+                    Muhamad Rifki
+                </span>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#beranda" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Beranda</a>
+                <a href="#tentang" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Tentang</a>
+                <a href="#pengalaman" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Pengalaman</a>
+                <a href="#kemampuan" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Kemampuan</a>
+                <a href="#layanan" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Layanan</a>
+                <a href="#kontak" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Kontak</a>
+            </nav>
+
+            <!-- Aksi & Dark Mode Toggle -->
+            <div class="flex items-center gap-4">
+                <!-- Theme Switcher -->
+                <button @click="darkMode = !darkMode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all text-slate-500 dark:text-slate-400" aria-label="Toggle Theme">
+                    <span x-show="!darkMode" class="flex items-center justify-center"><i class="fa-solid fa-moon text-lg"></i></span>
+                    <span x-show="darkMode" class="flex items-center justify-center" x-cloak><i class="fa-solid fa-sun text-lg text-amber-400"></i></span>
+                </button>
+
+                <!-- Tombol CTA -->
+                <a href="#kontak" class="hidden sm:inline-flex items-center justify-center px-5 h-11 text-sm font-semibold rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-sky-600 dark:hover:bg-sky-400 dark:hover:text-slate-950 transition-all hover:shadow-lg hover:shadow-sky-500/20">
+                    Hubungi Saya
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all" @click="mobileMenu = !mobileMenu" x-data="{ mobileMenu: false }">
+                    <i class="fa-solid fa-bars text-lg" :class="mobileMenu ? 'fa-xmark' : 'fa-bars'"></i>
+                    
+                    <!-- Mobile Dropdown -->
+                    <div x-show="mobileMenu" @click.away="mobileMenu = false" class="absolute top-24 left-6 right-6 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col gap-4 text-left z-50" x-transition x-cloak>
+                        <a href="#beranda" @click="mobileMenu = false" class="py-2 hover:text-sky-400 transition-colors border-b border-slate-100 dark:border-slate-800">Beranda</a>
+                        <a href="#tentang" @click="mobileMenu = false" class="py-2 hover:text-sky-400 transition-colors border-b border-slate-100 dark:border-slate-800">Tentang</a>
+                        <a href="#pengalaman" @click="mobileMenu = false" class="py-2 hover:text-sky-400 transition-colors border-b border-slate-100 dark:border-slate-800">Pengalaman</a>
+                        <a href="#kemampuan" @click="mobileMenu = false" class="py-2 hover:text-sky-400 transition-colors border-b border-slate-100 dark:border-slate-800">Kemampuan</a>
+                        <a href="#layanan" @click="mobileMenu = false" class="py-2 hover:text-sky-400 transition-colors border-b border-slate-100 dark:border-slate-800">Layanan</a>
+                        <a href="#kontak" @click="mobileMenu = false" class="py-2 hover:text-sky-400 transition-colors">Kontak</a>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative min-h-[calc(100vh-80px)] flex items-center justify-center py-20 px-6 z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Teks Hero -->
+            <div class="lg:col-span-7 text-left space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/10 text-sky-500 dark:text-sky-400 text-xs font-bold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
+                    Tersedia Untuk Proyek Baru
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight">
+                    Halo, Saya <br/>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 dark:from-sky-400 dark:via-sky-200 dark:to-indigo-400">
+                        Muhamad Rifki
+                    </span>
+                </h1>
+                <p class="text-lg md:text-xl font-semibold text-slate-600 dark:text-slate-300">
+                    Programmer Beginner & Digital Enthusiast
+                </p>
+                <p class="text-base text-slate-500 dark:text-slate-400 leading-relaxed max-w-xl">
+                    Berfokus pada pembuatan otomasi cerdas seperti bot WhatsApp, pengelolaan server Minecraft, optimasi panel Pterodactyl, serta eksplorasi coding modern secara mandiri.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#layanan" class="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold rounded-xl bg-sky-500 hover:bg-sky-600 text-white shadow-lg shadow-sky-500/20 hover:scale-[1.02] transition-all">
+                        Lihat Layanan Saya
+                        <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                    <a href="#tentang" class="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all">
+                        Selengkapnya tentang Rifki
+                    </a>
+                </div>
+            </div>
+
+            <!-- Visual Hero / Foto dari CV -->
+            <div class="lg:col-span-5 flex justify-center relative">
+                <!-- Efek Glow Ring -->
+                <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-500 opacity-30 blur-2xl animate-pulse"></div>
+                <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-slate-200 dark:border-slate-800 bg-slate-900 flex items-center justify-center shadow-2xl">
+                    <!-- Placeholder visual representatif berdasarkan foto CV yang ikonik -->
+                    <div class="absolute inset-0 bg-gradient-to-b from-indigo-900/40 to-slate-950"></div>
+                    <div class="z-10 text-center px-8">
+                        <!-- Teks background mirip yang ada di foto asli "ANAK SEMAKIN BINTANG" / "BENGAL" -->
+                        <div class="absolute top-8 left-0 right-0 opacity-15 font-black text-center text-red-500 text-3xl tracking-widest uppercase select-none">
+                            ANAK SEMAKIN BINTANG
+                        </div>
+                        <!-- Ilustrasi wajah/karakter atau avatar premium -->
+                        <div class="w-48 h-48 mx-auto rounded-full border-2 border-dashed border-sky-400/50 flex items-center justify-center relative overflow-hidden group">
+                            <!-- SVG representatif developer modern -->
+                            <svg class="w-32 h-32 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg>
+                        </div>
+                        <p class="mt-4 text-xs font-mono text-sky-400 bg-sky-950/80 px-3 py-1 rounded-full border border-sky-500/20 inline-block">@rifpedia</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Marquee Teks Berjalan -->
+    <div class="relative w-full overflow-hidden py-6 bg-slate-100 dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800/80 select-none">
+        <div class="flex whitespace-nowrap animate-marquee">
+            <!-- Set 1 -->
+            <span class="text-xl sm:text-2xl font-bold uppercase tracking-wider mx-8 text-slate-400 dark:text-slate-600">WHATSAPP BOT</span>
+            <span class="text-xl sm:text-2xl font-bold uppercase tracking-wider mx-8 text-sky-500"><i class="fa-solid fa-code mr-2"></i>JAVASCRIPT</span>
+            <span class="text-xl sm:text-2xl font-bold uppercase tracking-wider mx-8 text-slate-400 dark:text-slate-600">MINECRAFT SERVER CREATOR</span>
+            <span class="text-xl sm:text-2xl font-bold uppercase tracking-wider mx-8 text-indigo-500"><i class="fa-solid fa-server mr-2"></i>PTERODACTYL PANEL</span>
+            <span class="text-xl sm:text-2xl font-bold uppercase tracking-wider mx-8 text-slate-400 dark:text-slate-600">HTML & CSS TIPIS-TIPIS</span>
+            <!-- Set 2 untuk infinity effect -->
+            <span class="text-xl sm:text-2xl font-bold uppercase tracking-wider mx-8 text-slate-400 dark:text-slate-600">WHATSAPP BOT</span>
+            <span class="text-xl sm:text-2xl font-bold uppercase tracking-wider mx-8 text-sky-500"><i class="fa-solid fa-code mr-2"></i>JAVASCRIPT</span>
+            <span class="text-xl sm:text-2xl font-bold uppercase tracking-wider mx-8 text-slate-400 dark:text-slate-600">MINECRAFT SERVER CREATOR</span>
+            <span class="text-xl sm:text-2xl font-bold uppercase tracking-wider mx-8 text-indigo-500"><i class="fa-solid fa-server mr-2"></i>PTERODACTYL PANEL</span>
+            <span class="text-xl sm:text-2xl font-bold uppercase tracking-wider mx-8 text-slate-400 dark:text-slate-600">HTML & CSS TIPIS-TIPIS</span>
+        </div>
+    </div>
+
+    <!-- Section Tentang Saya / Profil -->
+    <section id="tentang" class="py-24 px-6 relative max-w-7xl mx-auto z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- Sisi Kiri: Profil & Karakter -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl">
+                    <span class="text-sky-500 font-bold uppercase tracking-wider text-xs block mb-2">Profil Saya</span>
+                    <h2 class="text-3xl font-extrabold mb-4">Mengenal Lebih Dekat</h2>
+                    
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        "Saya awalnya coba-coba menjalin lebih dalam tentang dunia digital. Dari yang awalnya hanya bisa mengekstrak file saja, sekarang banyak yang bisa saya lakukan di dunia digital walaupun tidak ahli, dan ini menjadi hobi saya."
+                    </p>
+
+                    <!-- Info Ringkas -->
+                    <div class="space-y-4 border-t border-slate-100 dark:border-slate-800/80 pt-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/15 flex items-center justify-center text-sky-500">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase">Lokasi</p>
+                                <p class="text-sm font-semibold">Paspahiang, Tasikmalaya, Jawa Barat</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 flex items-center justify-center text-indigo-500">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase">Email Resmi</p>
+                                <p class="text-sm font-semibold">voskopjembot@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-500">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase">Website Portofolio</p>
+                                <p class="text-sm font-semibold text-sky-500">www.rifpedia.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sisi Kanan: Pendidikan & Filosofi -->
+            <div class="lg:col-span-7 space-y-8">
+                <!-- Visi & Filosofi Belajar -->
+                <div class="p-8 rounded-3xl bg-slate-100 dark:bg-slate-900/40 border border-transparent dark:border-slate-800/50">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2 text-indigo-500">
+                        <i class="fa-solid fa-graduation-cap"></i> Riwayat Pendidikan
+                    </h3>
+                    <div class="space-y-6">
+                        <!-- SDN Bukit Dago -->
+                        <div class="relative pl-6 border-l-2 border-sky-500">
+                            <div class="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-sky-500"></div>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-sky-500/10 text-sky-500">Sekolah Dasar</span>
+                            <h4 class="font-bold text-lg mt-1">SDN Bukit Dago</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Prestasi: Pernah Juara 2</p>
+                        </div>
+
+                        <!-- SMPN 1 Puspahiang -->
+                        <div class="relative pl-6 border-l-2 border-slate-300 dark:border-slate-700">
+                            <div class="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-slate-400"></div>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-500">Sekolah Menengah Pertama</span>
+                            <h4 class="font-bold text-lg mt-1">SMPN 1 Puspahiang</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Menyelesaikan jenjang pendidikan menengah pertama dengan fokus pada pengembangan soft skill teknologi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keunggulan Autodidak -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                        <span class="text-sky-500 text-2xl font-black mb-2 block">01</span>
+                        <h4 class="font-bold mb-2">Semangat Autodidak</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Mempelajari pemrograman JavaScript, setup server, dan manajemen hosting murni dari eksperimen mandiri.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+                        <span class="text-indigo-500 text-2xl font-black mb-2 block">02</span>
+                        <h4 class="font-bold mb-2">Solutif & Praktis</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Fokus pada pembuatan fungsionalitas otomasi nyata, seperti penanganan bot WhatsApp pembantu bisnis.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section Pengalaman Kerja / Projek Riil -->
+    <section id="pengalaman" class="py-24 px-6 bg-slate-50 dark:bg-slate-950/60 border-y border-slate-200 dark:border-slate-900 transition-colors">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-sky-500 font-bold uppercase tracking-wider text-xs block mb-2">Riwayat & Jejak Karya</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Pengalaman Nyata</h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-4 text-sm sm:text-base">Proyek-proyek praktis yang telah saya bangun untuk memenuhi kebutuhan komunitas dan fungsionalitas digital modern.</p>
+            </div>
+
+            <!-- Grid Pengalaman Kerja -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Pengalaman 1: Bot WhatsApp -->
+                <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl relative overflow-hidden group hover:scale-[1.01] transition-all">
+                    <div class="absolute -right-12 -top-12 w-32 h-32 bg-sky-500/5 rounded-full group-hover:scale-125 transition-transform"></div>
+                    
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-2xl">
+                            <i class="fa-brands fa-whatsapp animate-bounce"></i>
+                        </div>
+                        <span class="text-xs font-mono font-bold bg-emerald-500/10 text-emerald-500 px-3 py-1 rounded-full border border-emerald-500/20">Aktif & Stabil</span>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3">Membuat Bot WhatsApp</h3>
+                    <p class="text-sm text-slate-400 mb-6 font-mono">Teknologi: JavaScript / Node.js</p>
+
+                    <ul class="space-y-3.5 text-sm text-slate-500 dark:text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-sky-500 mt-2"></span>
+                            <span><strong>Broadcast Otomatis:</strong> Fitur pengiriman pesan massal terintegrasi.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-sky-500 mt-2"></span>
+                            <span><strong>Respon Otomatis:</strong> Membantu pebisnis menjawab pelanggan secara instan 24 jam.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-red-500 mt-2"></span>
+                            <span class="text-xs bg-red-500/10 text-red-400 p-2 rounded-lg border border-red-500/10">
+                                <strong>Fitur Eksperimental (Bug/Crash):</strong> Penanganan fitur anti-fraud instan untuk merespon dan melumpuhkan penipu WhatsApp demi keamanan siber (eksperimental).
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pengalaman 2: Website & Server Developer -->
+                <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl relative overflow-hidden group hover:scale-[1.01] transition-all">
+                    <div class="absolute -right-12 -top-12 w-32 h-32 bg-indigo-500/5 rounded-full group-hover:scale-125 transition-transform"></div>
+                    
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <span class="text-xs font-mono font-bold bg-indigo-500/10 text-indigo-500 px-3 py-1 rounded-full border border-indigo-500/20">Full Setup</span>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3">Membuat Website & Portal Panel</h3>
+                    <p class="text-sm text-slate-400 mb-6 font-mono">Teknologi: HTML, CSS, JS, Pterodactyl</p>
+
+                    <ul class="space-y-3.5 text-sm text-slate-500 dark:text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500 mt-2"></span>
+                            <span><strong>Website Portofolio:</strong> Membangun platform digital pribadi yang fungsional dan representatif.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500 mt-2"></span>
+                            <span><strong>Control Panel Pterodactyl:</strong> Integrasi setup manajemen panel untuk optimasi server game & hosting backend secara rapi.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500 mt-2"></span>
+                            <span><strong>Integrasi WhatsApp Bot:</strong> Mengintegrasikan fungsionalitas kontrol server game langsung lewat perintah chat WA.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Kemampuan / Skill -->
+    <section id="kemampuan" class="py-24 px-6 max-w-7xl mx-auto z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-5 space-y-6">
+                <span class="text-sky-500 font-bold uppercase tracking-wider text-xs block">Keahlian Utama</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Teknologi yang Saya Kuasai</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                    Saya berfokus pada ekosistem teknologi spesifik yang dapat langsung diterapkan untuk mempermudah operasional server, web portofolio, dan interaksi bot obrolan.
+                </p>
+                <div class="pt-4 flex flex-wrap gap-3">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-sky-500/10 text-sky-500 font-semibold text-xs">#ServerManagement</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-500 font-semibold text-xs">#WebDesign</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-500 font-semibold text-xs">#WhatsAppAutomation</span>
+                </div>
+            </div>
+
+            <!-- Bar Chart / Skill Levels Visual -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- Skill 1: Membuat Bot WhatsApp -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm font-semibold">
+                        <span class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-500 text-lg"></i> Pembuatan Bot WhatsApp</span>
+                        <span class="text-sky-500">90%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 2: Panel Pterodactyl -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm font-semibold">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-gamepad text-indigo-500"></i> Integrasi Panel PTERODACTYL</span>
+                        <span class="text-indigo-500">85%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 3: Server Minecraft -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm font-semibold">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-cubes text-amber-500"></i> Setup Server Minecraft</span>
+                        <span class="text-amber-500">80%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-amber-500 to-orange-400 rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 4: Coding Web (HTML, CSS, JS Tipis) -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm font-semibold">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-code text-blue-500"></i> HTML, CSS & JS (Tipis-Tipis)</span>
+                        <span class="text-blue-500">75%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-blue-500 to-sky-400 rounded-full" style="width: 75%"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section Layanan Premium -->
+    <section id="layanan" class="py-24 px-6 bg-slate-100 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-indigo-500 font-bold uppercase tracking-wider text-xs block mb-2">Penawaran Saya</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Solusi Digital Siap Pakai</h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-4 text-sm sm:text-base">Membantu bisnis, gamer, dan instansi mengonfigurasi kebutuhan IT secara efisien dan aman.</p>
+            </div>
+
+            <!-- Grid Layanan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Layanan 1: WhatsApp Bot -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between group hover:border-sky-500/40 transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 group-hover:text-sky-500 transition-colors">Otomasi Bot WA</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Pembuatan bot asisten interaktif, integrasi API, auto-responder, sistem pengumuman/broadcast terjadwal.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-slate-100 dark:border-slate-800/80 mt-4">
+                        <a href="#kontak" class="text-xs font-semibold text-sky-500 flex items-center gap-2 group-hover:gap-3 transition-all">Pesan Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Layanan 2: Web Creation -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between group hover:border-sky-500/40 transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 group-hover:text-indigo-500 transition-colors">Landing Page & Portofolio</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Pembuatan website personal modern untuk portofolio, company profile minimalis, rapi dan cepat diakses.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-slate-100 dark:border-slate-800/80 mt-4">
+                        <a href="#kontak" class="text-xs font-semibold text-indigo-500 flex items-center gap-2 group-hover:gap-3 transition-all">Pesan Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Layanan 3: Pterodactyl Panel -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between group hover:border-sky-500/40 transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 group-hover:text-purple-500 transition-colors">Control Panel Setup</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Konfigurasi panel kontrol Pterodactyl untuk kemudahan pengelolaan resource server game & hosting Anda.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-slate-100 dark:border-slate-800/80 mt-4">
+                        <a href="#kontak" class="text-xs font-semibold text-purple-500 flex items-center gap-2 group-hover:gap-3 transition-all">Pesan Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Layanan 4: Minecraft Server -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between group hover:border-sky-500/40 transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 group-hover:text-emerald-500 transition-colors">Minecraft Server Setup</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Instalasi plugin, manajemen server, optimasi performa server survival atau mini-game, siap online 24 jam.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-slate-100 dark:border-slate-800/80 mt-4">
+                        <a href="#kontak" class="text-xs font-semibold text-emerald-500 flex items-center gap-2 group-hover:gap-3 transition-all">Pesan Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Hubungi Saya / Kontak -->
+    <section id="kontak" class="py-24 px-6 max-w-7xl mx-auto z-10">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-sky-500 font-bold uppercase tracking-wider text-xs block mb-2">Mari Berkolaborasi</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold">Hubungi Saya</h2>
+            <p class="text-slate-500 dark:text-slate-400 mt-4 text-sm sm:text-base">Mempunyai pertanyaan atau ingin memesan jasa pembuatan bot dan setup server? Silakan kirimkan pesan!</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- Sisi Kiri: Form Pesan Digital -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl">
+                <form @submit.prevent="successToast = true; setTimeout(() => successToast = false, 5000)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Nama Lengkap</label>
+                            <input type="text" required placeholder="Masukkan nama Anda" class="w-full h-12 px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:border-sky-500 dark:focus:border-sky-400 focus:ring-0 outline-none transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Email Aktif</label>
+                            <input type="email" required placeholder="Masukkan email Anda" class="w-full h-12 px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:border-sky-500 dark:focus:border-sky-400 focus:ring-0 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Subjek Pesan</label>
+                        <input type="text" required placeholder="Contoh: Pemesanan Bot WhatsApp Bisnis" class="w-full h-12 px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:border-sky-500 dark:focus:border-sky-400 focus:ring-0 outline-none transition-all">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Detail Pesan</label>
+                        <textarea required rows="4" placeholder="Tulis rincian penawaran atau pertanyaan Anda di sini secara jelas..." class="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent text-sm focus:border-sky-500 dark:focus:border-sky-400 focus:ring-0 outline-none transition-all resize-none"></textarea>
+                    </div>
+
+                    <!-- Tombol WhatsApp Terintegrasi & Kirim -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <button type="submit" class="w-full sm:w-auto px-8 h-12 text-sm font-semibold rounded-xl bg-sky-500 hover:bg-sky-600 text-white shadow-lg shadow-sky-500/20 transition-all flex items-center justify-center gap-2">
+                            Kirim Pesan <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                        <a href="https://wa.me/6283115819187" target="_blank" class="w-full sm:w-auto px-8 h-12 text-sm font-semibold rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
+                            WhatsApp Langsung <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Feedback Toast -->
+                <div x-show="successToast" x-transition x-cloak class="mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-sm flex items-center gap-3">
+                    <i class="fa-solid fa-circle-check text-lg"></i>
+                    <div>
+                        <span class="font-bold">Pesan Terkirim!</span> Portofolio ini bersifat statis, silakan gunakan tombol WhatsApp untuk respon instan.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sisi Kanan: Alamat, Peta Mandiri & Sosmed -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Box Lokasi & Peta -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+                    <h3 class="font-bold text-lg">Detail Lokasi</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        <i class="fa-solid fa-map-location-dot text-sky-500 mr-2"></i> Paspahiang, Kabupaten Tasikmalaya, Jawa Barat, Indonesia
+                    </p>
+                    
+                    <!-- Google Maps Embed Aman (Tasikmalaya Kota / Kabupaten Area) -->
+                    <div class="w-full h-48 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126601.76179379654!2d108.01633512301887!3d-7.382025686001704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f4df2a85e8d91%3A0x401e8f1fc292f70!2sPuspahiang%2C%20Kec.%20Puspahiang%2C%20Kabupaten%20Tasikmalaya%2C%20Jawa%20Barat!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                            class="w-full h-full border-0" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Box Sosmed -->
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+                    <h3 class="font-bold text-lg">Hubungkan Digital</h3>
+                    <div class="flex gap-4">
+                        <a href="https://wa.me/6283115819187" target="_blank" class="w-12 h-12 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 hover:text-white transition-all text-emerald-500 flex items-center justify-center text-lg">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:voskopjembot@gmail.com" class="w-12 h-12 rounded-xl bg-sky-500/15 hover:bg-sky-500 hover:text-white transition-all text-sky-500 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-xl bg-slate-500/15 hover:bg-slate-500 hover:text-white transition-all text-slate-500 flex items-center justify-center text-lg">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-darkBg transition-colors">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-left">
+                <p class="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-sky-500 to-indigo-500">Muhamad Rifki</p>
+                <p class="text-xs text-slate-400 mt-1">© 2026 Muhamad Rifki. Hak Cipta Dilindungi Undang-Undang.</p>
+            </div>
+            <div class="flex items-center gap-6 text-sm text-slate-500 dark:text-slate-400">
+                <a href="#beranda" class="hover:text-sky-500 transition-colors">Atas</a>
+                <a href="#tentang" class="hover:text-sky-500 transition-colors">Tentang</a>
+                <a href="#pengalaman" class="hover:text-sky-500 transition-colors">Pengalaman</a>
+                <a href="#kontak" class="hover:text-sky-500 transition-colors">Kontak</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Penghilang Preloader -->
+    <script>
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.classList.add('opacity-0');
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 700);
+        });
+    </script>
+</body>
+</html>
+
+```
